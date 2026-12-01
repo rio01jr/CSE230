@@ -6,20 +6,20 @@ int lastdest = 0;
 void printADJ(int n, pNODE *ADJ)
 {
 
-    FILE *file = fopen("output.txt", "a");
+    //FILE *file = fopen("output.txt", "a");
 
     for(int i = 1; i <= n; i++)
     {
-        fprintf(file, "ADJ[%d]:", i);
+        printf("ADJ[%d]:", i);
         for(pNODE currElement = ADJ[i]; currElement != NULL; currElement = currElement->next)
         {
-            fprintf(file, "-->[%d %d: %4.2lf]", currElement->u, currElement->v, currElement->w);
+            printf("-->[%d %d: %4.2lf]", currElement->u, currElement->v, currElement->w);
             
         }
-        fprintf(file, "\n");
+        printf("\n");
         //std::cout << std::endl;
     }
-    fclose(file);
+    //fclose(file);
 }
 
 void Djikstra(int n, pNODE *ADJ, ELEMENT **V, int source, int destination)
@@ -103,9 +103,10 @@ void printPath(int n, ELEMENT **V, int s, int t)
         {
             printf("-->");
         }
+
         
     }
-    printf("\n");
+    printf(".\n");
     //std::cout << std::endl;
     freeStack(stack);
     //fclose(file);
