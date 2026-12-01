@@ -77,7 +77,7 @@ void printPath(int n, ELEMENT **V, int s, int t)
 
     if(!can_reach)
     {
-        printf("There is no path from %d to %d\n", s, t);
+        printf("There is no path from %d to %d.\n", s, t);
         
         return;
     }
@@ -92,12 +92,12 @@ void printPath(int n, ELEMENT **V, int s, int t)
         }
     }
 
-    printf("The shortest path from %d to %d is:\n", s, t);
+    printf("The shortest path from %d to %d\n", s, t);
 
     while(!isEmpty(stack))
     {
         ELEMENT *element = pop(stack);
-        printf("[%d: %8.2lf]", element->index, element->key);
+        printf("[%d:%8.2lf]", element->index, element->key);
 
         if(!isEmpty(stack))
         {
