@@ -71,9 +71,8 @@ int main(int argc, char *argv[])
     {
         cerr << "Error: could not read file" << endl;
     }
+
     
-    FILE *initOutput = fopen("output.txt", "w");
-    fclose(initOutput);
 
    string usrIn;
 
