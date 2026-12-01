@@ -125,7 +125,7 @@ void printLength (int n, ELEMENT **V, int s, int t)
         return;
    }
 
-   printf("The length of the shortest path from %d to %d %8.2lf\n", s, t, V[t]->key);
+   printf("The length of the shortest path from %d to %d %8.2lf is:\n", s, t, V[t]->key);
    //fclose(file);
 }
 
