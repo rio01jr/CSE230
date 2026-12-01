@@ -120,7 +120,7 @@ void printLength (int n, ELEMENT **V, int s, int t)
 
    if(!reachable)
    {
-        printf("There is no path from %d to %8.3lf\n", s, V[t]->key);
+        printf("There is no path from %d to %d\n", s, t);
         
         return;
    }
