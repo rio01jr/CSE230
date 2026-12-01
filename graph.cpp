@@ -69,7 +69,7 @@ void printPath(int n, ELEMENT **V, int s, int t)
 {
 
     //std::cout << "printing path" << std::endl;
-    FILE *file = fopen("output.txt", "a");
+    
 
     if(s != lastSrc || (lastdest != 0 && t != lastdest)) {return;}
 
@@ -77,8 +77,8 @@ void printPath(int n, ELEMENT **V, int s, int t)
 
     if(!can_reach)
     {
-        fprintf(file, "There is no path from %d to %d\n", s, t);
-        fclose(file);
+        printf("There is no path from %d to %d\n", s, t);
+        
         return;
     }
 
@@ -92,40 +92,40 @@ void printPath(int n, ELEMENT **V, int s, int t)
         }
     }
 
-    fprintf(file, "The shortest path from %d to %d is:\n", s, t);
+    printf("The shortest path from %d to %d is:\n", s, t);
 
     while(!isEmpty(stack))
     {
         ELEMENT *element = pop(stack);
-        fprintf(file, "[%d: %8.2lf]", element->index, element->key);
+        printf("[%d: %8.2lf]", element->index, element->key);
 
         if(!isEmpty(stack))
         {
-            fprintf(file, "-->");
+            printf("-->");
         }
         
     }
-    fprintf(file, "\n");
+    printf("\n");
     //std::cout << std::endl;
     freeStack(stack);
-    fclose(file);
+    //fclose(file);
 }
 void printLength (int n, ELEMENT **V, int s, int t)
 {
 
-    FILE *file = fopen("output.txt", "a");
+    
 
    bool reachable = (s == t) || (V[t]->key < DBL_MAX && V[t]->parent != 0);
 
    if(!reachable)
    {
-        fprintf(file, "There is no path from %d to %8.3lf\n", s, V[t]->key);
-        fclose(file);
+        printf("There is no path from %d to %8.3lf\n", s, V[t]->key);
+        
         return;
    }
 
-   fprintf(file, "The length of the shortest path from %d to %d %8.2lf\n", s, t, V[t]->key);
-   fclose(file);
+   printf("The length of the shortest path from %d to %d %8.2lf\n", s, t, V[t]->key);
+   //fclose(file);
 }
 
 void singleSource(int n, pNODE *ADJ, ELEMENT **V, int source)
