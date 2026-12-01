@@ -92,7 +92,7 @@ void printPath(int n, ELEMENT **V, int s, int t)
         }
     }
 
-    printf("The shortest path from %d to %d\n", s, t);
+    printf("The shortest path from %d to %d is:\n", s, t);
 
     while(!isEmpty(stack))
     {
